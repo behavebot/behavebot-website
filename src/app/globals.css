@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-text-primary antialiased;
+}
+
+/* Gold gradient text utility */
+@layer utilities {
+  .text-gradient-gold {
+    background: linear-gradient(90deg, #D4AF37, #F5D76E);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* Primary CTA - gold gradient, navy text, luxurious feel */
+@layer components {
+  .btn-telegram {
+    @apply inline-flex items-center justify-center gap-2 border px-4 py-2 text-sm font-semibold;
+    background: linear-gradient(90deg, #D4AF37, #F5D76E);
+    color: #0B1B34;
+    border: 1px solid #D4AF37;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
+    transition: all 0.3s ease;
+  }
+  .btn-telegram:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(212, 175, 55, 0.35);
+  }
+
+  /* Secondary button: transparent/white, gold border, elegant hover */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 border px-4 py-2 text-sm font-medium transition-all duration-300;
+    background: transparent;
+    border: 1px solid #D4AF37;
+    border-radius: 12px;
+    color: #0B1B34;
+  }
+  .btn-secondary:hover {
+    background-color: rgba(212, 175, 55, 0.08);
+    transform: translateY(-2px);
+  }
+
+  .glass-card {
+    @apply rounded-xl border border-border-light/80 bg-white shadow-card;
+  }
+
+  .section-divider {
+    @apply h-px w-full;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.25), transparent);
+  }
+}
