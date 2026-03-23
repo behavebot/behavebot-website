@@ -1,55 +1,93 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
-
-const TELEGRAM_URL = "https://web.telegram.org/k/#@BehaveAiBot";
+import { motion } from "framer-motion";
+import { START_TRACKING_URL } from "@/lib/links";
+import LogoMark from "@/components/LogoMark";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen overflow-hidden bg-background px-4 pt-32 pb-28 sm:px-6 sm:pt-40 lg:px-8">
-      {/* Luxury brand watermark — bottom-right, subtle, behind content */}
+    <section className="relative min-h-screen overflow-hidden pt-24 pb-20 sm:pt-28">
+      {/* Animated glow background */}
+      <div className="pointer-events-none absolute inset-0 bg-glow-radial" />
+      <div className="pointer-events-none absolute inset-0 bg-glow-purple" />
+      <div className="pointer-events-none absolute inset-0 bg-glow-blue" />
+      <div className="pointer-events-none absolute -left-1/4 top-1/4 h-[500px] w-[500px] rounded-full bg-violet-600/20 blur-[120px]" />
+      <div className="pointer-events-none absolute -right-1/4 bottom-0 h-[400px] w-[400px] rounded-full bg-blue-600/15 blur-[100px]" />
+
+      {/* Brand watermark — above gradients, behind copy */}
       <div
-        className="pointer-events-none absolute bottom-0 right-0 z-0 select-none opacity-[0.10]"
+        className="pointer-events-none absolute bottom-0 right-0 z-[1] select-none opacity-[0.12]"
         aria-hidden
       >
-        <Image
-          src="/logo.png"
-          alt=""
-          width={800}
-          height={800}
-          className="h-[600px] w-[600px] object-contain object-right-bottom blur-[1px] md:h-[700px] md:w-[700px] lg:h-[800px] lg:w-[800px]"
-        />
+        <LogoMark size={560} variant="watermark" />
       </div>
 
-      <div className="section-divider absolute bottom-0 left-0 right-0" />
+      <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.05 }}
+          className="mb-6 flex justify-center"
+        >
+          <motion.div
+            animate={{ y: [0, -4, 0] }}
+            transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <LogoMark size={76} variant="hero" priority />
+          </motion.div>
+        </motion.div>
 
-      <div className="relative z-10 mx-auto max-w-4xl text-center">
-        <h1 className="font-display text-4xl font-semibold leading-tight tracking-tight text-navy-deep sm:text-5xl md:text-6xl lg:text-7xl animate-fade-in">
-          <span>The market doesn&apos;t make you lose money.</span>
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="mb-6 text-xs font-medium uppercase tracking-[0.2em] text-violet-400/90"
+        >
+          Behavioral intelligence system
+        </motion.p>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.15 }}
+          className="font-display text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
+        >
+          The market doesn&apos;t make you lose money.
           <br />
-          <span className="text-gradient-gold">Your decisions do.</span>
-        </h1>
-        <p className="mx-auto mt-10 max-w-2xl text-lg text-text-muted sm:text-xl animate-fade-in [animation-delay:0.1s] opacity-0 [animation-fill-mode:forwards]">
-          A behavioral intelligence layer for crypto traders. Institutional-grade insight into how you trade.
-        </p>
+          <span className="text-gradient">Your decisions do.</span>
+        </motion.h1>
 
-        <div className="mt-14 flex flex-col items-center justify-center gap-4 sm:flex-row animate-fade-in [animation-delay:0.2s] opacity-0 [animation-fill-mode:forwards]">
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.25 }}
+          className="mx-auto mt-8 max-w-xl text-base text-slate-300 sm:text-lg"
+        >
+          BehaveBot is like Duolingo for traders — but instead of lessons, you learn from your own mistakes.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.5 }}
+          className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row"
+        >
           <a
-            href={TELEGRAM_URL}
+            href={START_TRACKING_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-telegram w-full px-6 py-3.5 text-base font-semibold sm:w-auto"
+            className="inline-flex w-full items-center justify-center rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-8 py-4 text-base font-semibold text-white shadow-glow transition hover:scale-[1.02] hover:shadow-[0_0_48px_-8px_rgba(139,92,246,0.45)] sm:w-auto"
           >
-            Try on Telegram
+            Start Tracking
           </a>
           <Link
-            href="#roadmap"
-            className="btn-secondary w-full px-6 py-3.5 text-base font-medium sm:w-auto"
+            href="#ai-insight"
+            className="inline-flex w-full items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] px-8 py-4 text-base font-medium text-slate-200 backdrop-blur transition hover:border-violet-500/30 hover:bg-white/[0.06] sm:w-auto"
           >
-            View Roadmap
+            View AI Insight
           </Link>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

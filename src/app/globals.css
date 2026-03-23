@@ -7,54 +7,34 @@ html {
 }
 
 body {
-  @apply bg-background text-text-primary antialiased;
+  @apply bg-surface text-slate-100 antialiased;
 }
 
-/* Gold gradient text utility */
 @layer utilities {
-  .text-gradient-gold {
-    background: linear-gradient(90deg, #D4AF37, #F5D76E);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #e2e8f0 0%, #a78bfa 45%, #60a5fa 100%);
   }
 }
 
-/* Primary CTA - gold gradient, navy text, luxurious feel */
+/* BehaveBot owl mark — violet + cyan glow (PNG transparan) */
 @layer components {
-  .btn-telegram {
-    @apply inline-flex items-center justify-center gap-2 border px-4 py-2 text-sm font-semibold;
-    background: linear-gradient(90deg, #D4AF37, #F5D76E);
-    color: #0B1B34;
-    border: 1px solid #D4AF37;
-    border-radius: 12px;
-    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
-    transition: all 0.3s ease;
+  .logo-glow {
+    filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.55))
+      drop-shadow(0 0 18px rgba(34, 211, 238, 0.28))
+      drop-shadow(0 0 32px rgba(139, 92, 246, 0.18));
   }
-  .btn-telegram:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 28px rgba(212, 175, 55, 0.35);
+  .logo-glow-soft {
+    filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.45))
+      drop-shadow(0 0 14px rgba(59, 130, 246, 0.22));
   }
-
-  /* Secondary button: transparent/white, gold border, elegant hover */
-  .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 border px-4 py-2 text-sm font-medium transition-all duration-300;
-    background: transparent;
-    border: 1px solid #D4AF37;
-    border-radius: 12px;
-    color: #0B1B34;
+  .logo-glow-hero {
+    filter: drop-shadow(0 0 14px rgba(139, 92, 246, 0.65))
+      drop-shadow(0 0 32px rgba(34, 211, 238, 0.35))
+      drop-shadow(0 0 56px rgba(99, 102, 241, 0.2));
   }
-  .btn-secondary:hover {
-    background-color: rgba(212, 175, 55, 0.08);
-    transform: translateY(-2px);
-  }
-
-  .glass-card {
-    @apply rounded-xl border border-border-light/80 bg-white shadow-card;
-  }
-
-  .section-divider {
-    @apply h-px w-full;
-    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.25), transparent);
+  .logo-glow-watermark {
+    filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.22))
+      drop-shadow(0 0 64px rgba(34, 211, 238, 0.1));
   }
 }

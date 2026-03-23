@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Playfair_Display, Space_Grotesk } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -7,20 +7,15 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-});
-
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-space",
 });
 
 export const metadata: Metadata = {
-  title: "BehaveBot — Behavioral Intelligence for Crypto Traders",
+  title: "BehaveBot | Behavioral Intelligence for Traders",
   description:
-    "A behavioral intelligence layer for crypto traders. Track your behavior, not just your PnL.",
+    "Traders don't lose to the market. They lose to their own behavior. BehaveBot turns your trades into intelligence.",
 };
 
 export default function RootLayout({
@@ -29,8 +24,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable} ${spaceGrotesk.variable}`}>
-      <body className="font-sans antialiased">{children}</body>
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+      <body className="font-sans bg-surface">{children}</body>
     </html>
   );
 }

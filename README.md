@@ -1,12 +1,14 @@
-# BehaveBot — Behavioral Intelligence for Crypto Traders
+# BehaveBot — Marketing Website
 
-A modern, professional landing page for BehaveBot: a behavioral intelligence layer for crypto traders.
+Premium dark marketing site for **BehaveBot**, a behavioral intelligence product for crypto traders.
 
 ## Stack
 
 - **Next.js 14** (App Router)
 - **TypeScript**
 - **Tailwind CSS**
+- **Framer Motion** (animations)
+- **Lucide React** (icons)
 
 ## Run locally
 
@@ -24,9 +26,10 @@ npm run build
 npm start
 ```
 
-## Project structure
+## Structure
 
-- `src/app/` — App layout, global styles, home page
-- `src/components/` — Nav, Hero, Problem, Solution, AnalyticsPreview, Roadmap, StrategicVision, CTA, Footer
+- `src/app/` — `layout.tsx`, `page.tsx`, `globals.css`
+- `src/components/` — `Navbar`, `Hero`, `Problem`, `Solution`, `Features`, `AIInsight`, `Premium`, `Investor`, `CTA`, `Footer`
+- `src/lib/links.ts` — outbound links (e.g. Telegram)
 
-Brand colors and typography (Inter) are configured in `tailwind.config.ts` and used across sections.
+Primary CTA points to the BehaveBot Telegram bot (`START_TRACKING_URL`).

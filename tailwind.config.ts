@@ -9,38 +9,29 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "#FFFFFF",
-        "background-secondary": "#F8FAFC",
-        "background-section": "#F1F5F9",
-        "navy-deep": "#0B1B34",
-        "gold-primary": "#D4AF37",
-        "gold-soft": "#F5D76E",
-        "text-primary": "#0F172A",
-        "text-muted": "#475569",
-        "border-light": "#E2E8F0",
+        surface: "#050508",
+        elevated: "#0c0c12",
+        border: "rgba(139, 92, 246, 0.12)",
+        muted: "#94a3b8",
+        accent: {
+          violet: "#8b5cf6",
+          blue: "#3b82f6",
+          indigo: "#6366f1",
+        },
       },
       fontFamily: {
-        display: ["var(--font-playfair)", "Georgia", "serif"],
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        mono: ["var(--font-space-grotesk)", "system-ui", "sans-serif"],
+        display: ["var(--font-space)", "system-ui", "sans-serif"],
       },
-      animation: {
-        "fade-in": "fade-in 0.6s ease-out forwards",
-        "slide-up": "slide-up 0.5s ease-out forwards",
-      },
-      keyframes: {
-        "fade-in": {
-          from: { opacity: "0" },
-          to: { opacity: "1" },
-        },
-        "slide-up": {
-          from: { opacity: "0", transform: "translateY(20px)" },
-          to: { opacity: "1", transform: "translateY(0)" },
-        },
+      backgroundImage: {
+        "glow-radial":
+          "radial-gradient(ellipse 80% 50% at 50% -20%, rgba(139, 92, 246, 0.25), transparent)",
+        "glow-purple": "radial-gradient(circle at 70% 30%, rgba(139, 92, 246, 0.15), transparent 50%)",
+        "glow-blue": "radial-gradient(circle at 30% 70%, rgba(59, 130, 246, 0.12), transparent 45%)",
       },
       boxShadow: {
-        card: "0 4px 24px rgba(11, 27, 52, 0.06)",
-        "gold-glow": "0 6px 20px rgba(212, 175, 55, 0.25)",
+        card: "0 0 0 1px rgba(139, 92, 246, 0.08), 0 24px 48px -12px rgba(0, 0, 0, 0.5)",
+        glow: "0 0 60px -12px rgba(139, 92, 246, 0.35)",
       },
     },
   },
